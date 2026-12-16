@@ -213,7 +213,7 @@ END
 
 CHAIN IF ~~ THEN AC#PPMAN seek_highpriest_wrong_name
 @3786
-==MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN  @3787
+==MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN  @3787
 END
   IF ~~ THEN REPLY @3788 GOTO looking_for_highpriest_bye
   IF ~~ THEN REPLY @3789 GOTO looking_for_highpriest_bye
@@ -221,9 +221,9 @@ END
   
 CHAIN IF ~~ THEN AC#PPMAN seek_highpriest_wrong_name_2
 @3790
-==MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN  @3791
-==JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3792
-==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3793
+==MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN  @3791
+==JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3792
+==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3793
 END
   IF ~~ THEN REPLY @3794 GOTO looking_for_highpriest_bye
   IF ~~ THEN REPLY @3795 GOTO looking_for_highpriest_bye
@@ -231,19 +231,19 @@ END
   
   CHAIN IF ~~ THEN AC#PPMAN seek_highpriest_wrong_name_3
 	@3796 
-	==HAERDAJ IF ~InParty("haerdalis") !StateCheck("haerdalis",CD_STATE_NOTVALID)~ THEN @3797
-	== KeldorJ IF ~InParty("Keldorn") !StateCheck("Keldorn",CD_STATE_NOTVALID)~ THEN @3798
-	== DornJ  IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @3799
-	==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3800
-	==KorganJ IF ~InParty("korgan") !StateCheck("korgan",CD_STATE_NOTVALID)~ THEN @3801
+	==HAERDAJ IF ~IsValidForPartyDialogue("haerdalis")~ THEN @3797
+	== KeldorJ IF ~IsValidForPartyDialogue("Keldorn")~ THEN @3798
+	== DornJ  IF ~IsValidForPartyDialogue("Dorn")~ THEN @3799
+	==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3800
+	==KorganJ IF ~IsValidForPartyDialogue("korgan")~ THEN @3801
 	END
   IF ~~ THEN REPLY @3802 GOTO looking_for_highpriest_bye
   IF ~~ THEN REPLY @3785 GOTO questions
   
    CHAIN IF ~~ THEN AC#PPMAN seek_highpriest_wrong_name_4
 	@3803
-	== JANJ IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID)~ THEN @3804
-	== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3805
+	== JANJ IF ~IsValidForPartyDialogue("Jan")~ THEN @3804
+	== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3805
 	END
   IF ~~ THEN REPLY @3806 GOTO looking_for_highpriest_bye
   IF ~~ THEN REPLY @3784 GOTO looking_for_highpriest_bye
@@ -334,17 +334,17 @@ END
 
 CHAIN IF ~~ THEN AC#PPMAN chain_place_more_02_NPC
 @3835
-== AnomenJ IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @3836
-== CERNDJ IF ~InParty("Cernd") !StateCheck("Cernd",CD_STATE_NOTVALID)~ THEN @3837
-== MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN @3838
-== JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3839
-== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3840
-== HEXXATJ IF ~InParty("hexxat") !StateCheck("hexxat",CD_STATE_NOTVALID)~ THEN @3841
-== RASAADJ IF ~InParty("RASAAD") !StateCheck("RASAAD",CD_STATE_NOTVALID)~ THEN @3842
-== IMOEN2J IF ~InParty("Imoen2") !StateCheck("Imoen2",CD_STATE_NOTVALID)~ THEN @3843
-== ValygarJ IF ~InParty("valygar") !StateCheck("valygar",CD_STATE_NOTVALID)~ THEN @3844
-== YoshJ IF ~InParty("yoshimo") !StateCheck("yoshimo",CD_STATE_NOTVALID)~ THEN @3845
-== MazzyJ IF ~InParty("Mazzy") !StateCheck("Mazzy",CD_STATE_NOTVALID)~ THEN @3846
+== AnomenJ IF ~IsValidForPartyDialogue("Anomen")~ THEN @3836
+== CERNDJ IF ~IsValidForPartyDialogue("Cernd")~ THEN @3837
+== MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN @3838
+== JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3839
+== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3840
+== HEXXATJ IF ~IsValidForPartyDialogue("hexxat")~ THEN @3841
+== RASAADJ IF ~IsValidForPartyDialogue("RASAAD")~ THEN @3842
+== IMOEN2J IF ~IsValidForPartyDialogue("Imoen2")~ THEN @3843
+== ValygarJ IF ~IsValidForPartyDialogue("valygar")~ THEN @3844
+== YoshJ IF ~IsValidForPartyDialogue("yoshimo")~ THEN @3845
+== MazzyJ IF ~IsValidForPartyDialogue("Mazzy")~ THEN @3846
 END  
   IF ~~ THEN REPLY @3847 EXTERN AC#PPMAN peace_dicussion_bye
   IF ~~ THEN REPLY @3848 EXTERN AC#PPMAN peace_dicussion_bye
@@ -370,7 +370,7 @@ BEGIN AC#PPST1
 BEGIN AC#PPST2
 
 // Dialog between two Eldathyn (AC#PPST1, AC#PPST2) and Korgan (KORGANJ) Priest #1
-CHAIN IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)
+CHAIN IF ~IsValidForPartyDialogue("Korgan")
 Global("DebatingKorgan","ACPP01",0)~ THEN AC#PPST1 hello_korgan
 @3852
 ==AC#PPST2 @3853
@@ -391,7 +391,7 @@ END
 IF ~~ THEN DO ~SetGlobal("DebatingKorgan","ACPP01",1)~ EXIT
 
 // Dialog between two Eldathyn (AC#PPST1, AC#PPST2) and Korgan (KORGANJ) Priest #2
-CHAIN IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)
+CHAIN IF ~IsValidForPartyDialogue("Korgan")
 Global("DebatingKorgan","ACPP01",0)~ THEN AC#PPST2 hello_korgan
 @3852
 ==AC#PPST1 @3853
@@ -412,7 +412,7 @@ END
 IF ~~ THEN DO ~SetGlobal("DebatingKorgan","ACPP01",1)~ EXIT
 
 // Jan und Eldathyns
-CHAIN IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID) Global("DebatingJan","ACPP01",0)~ 
+CHAIN IF ~IsValidForPartyDialogue("Jan") Global("DebatingJan","ACPP01",0)~ 
 THEN AC#PPST1 hello_jan
 @3868
 ==JANJ @3869
@@ -422,7 +422,7 @@ DO ~SetGlobal("DebatingJan","ACPP01",1)~
 EXIT
 
 // Jan und Eldathyns
-CHAIN IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID) Global("DebatingJan","ACPP01",0)~ 
+CHAIN IF ~IsValidForPartyDialogue("Jan") Global("DebatingJan","ACPP01",0)~ 
 THEN AC#PPST2 hello_jan
 @3868
 ==JANJ @3869
@@ -432,7 +432,7 @@ DO ~SetGlobal("DebatingJan","ACPP01",1)~
 EXIT
 
 // Neera and the Eldathyn
-CHAIN IF ~InParty("Neera") !StateCheck("Neera",CD_STATE_NOTVALID) Global("DebatingNeera","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Neera") Global("DebatingNeera","ACPP01",0)~
 THEN AC#PPST1 hello_neera
 @3872
 ==NEERAJ @3873
@@ -444,7 +444,7 @@ DO ~SetGlobal("DebatingNeera","ACPP01",1)~
 EXIT
 
 // Neera and the Eldathyn
-CHAIN IF ~InParty("Neera") !StateCheck("Neera",CD_STATE_NOTVALID) Global("DebatingNeera","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Neera") Global("DebatingNeera","ACPP01",0)~
 THEN AC#PPST2 hello_neera
 @3872
 ==NEERAJ @3873
@@ -456,7 +456,7 @@ DO ~SetGlobal("DebatingNeera","ACPP01",1)~
 EXIT
 
 // Eldathyn and Viconia – the fading enthusiasm of faith
-CHAIN IF ~InParty("Viconia") !StateCheck("Viconia",CD_STATE_NOTVALID) Global("DebatingViconia","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Viconia") Global("DebatingViconia","ACPP01",0)~
 THEN AC#PPST1 hello_viconia
 @3878
 ==VICONIJ @3879
@@ -471,7 +471,7 @@ DO ~SetGlobal("DebatingViconia","ACPP01",1)~ EXIT
 
 
 // Eldathyn and Viconia – the fading enthusiasm of faith
-CHAIN IF ~InParty("Viconia") !StateCheck("Viconia",CD_STATE_NOTVALID) Global("DebatingViconia","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Viconia") Global("DebatingViconia","ACPP01",0)~
 THEN AC#PPST2 hello_viconia
 @3878
 ==VICONIJ @3879
@@ -485,7 +485,7 @@ THEN AC#PPST2 hello_viconia
 DO ~SetGlobal("DebatingViconia","ACPP01",1)~ EXIT
 
 // Eldathyn and Minsc
-CHAIN IF ~InParty("Minsc") !StateCheck("Minsc",CD_STATE_NOTVALID) Global("EldMinsc1","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Minsc") Global("EldMinsc1","ACPP01",0)~
 THEN AC#PPST1 EldMinsc_surrender1
 @3887
 ==MINSCJ @3888
@@ -495,7 +495,7 @@ DO ~SetGlobal("EldMinsc1","ACPP01",1)~ EXIT
 
 
 // Eldathyn and Minsc
-CHAIN IF ~InParty("Minsc") !StateCheck("minsc",CD_STATE_NOTVALID) Global("EldMinsc1","ACPP01",0)~
+CHAIN IF ~IsValidForPartyDialogue("Minsc") Global("EldMinsc1","ACPP01",0)~
 THEN AC#PPST2 EldMinsc_surrender1
 @3887
 ==MINSCJ @3888
@@ -701,16 +701,16 @@ AddJournalEntry(@13080,QUEST)~ EXTERN AC#PPILL request_02
 
 CHAIN AC#PPILL request_02
 @3943
-==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3944
-==JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3945
-==HEXXATJ IF ~InParty("hexxat") !StateCheck("hexxat",CD_STATE_NOTVALID)~ THEN @3946
-==ValygarJ IF ~InParty("valygar") !StateCheck("valygar",CD_STATE_NOTVALID)~ THEN @3947
-==CerndJ IF ~InParty("cernd") !StateCheck("cernd",CD_STATE_NOTVALID)~ THEN @3948
-== KeldorJ IF ~InParty("Keldorn") !StateCheck("Keldorn",CD_STATE_NOTVALID)~ THEN @3949
-== AnomenJ  IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @3950
-== DornJ  IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @3951
-== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3952 
-==KorganJ IF ~InParty("korgan") !StateCheck("korgan",CD_STATE_NOTVALID)~ THEN @3953   
+==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3944
+==JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3945
+==HEXXATJ IF ~IsValidForPartyDialogue("hexxat")~ THEN @3946
+==ValygarJ IF ~IsValidForPartyDialogue("valygar")~ THEN @3947
+==CerndJ IF ~IsValidForPartyDialogue("cernd")~ THEN @3948
+== KeldorJ IF ~IsValidForPartyDialogue("Keldorn")~ THEN @3949
+== AnomenJ  IF ~IsValidForPartyDialogue("Anomen")~ THEN @3950
+== DornJ  IF ~IsValidForPartyDialogue("Dorn")~ THEN @3951
+== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3952 
+==KorganJ IF ~IsValidForPartyDialogue("korgan")~ THEN @3953   
 END
 IF ~~ THEN REPLY @3954 EXTERN AC#PPILL kill_plant
 IF ~~ THEN REPLY @3955 EXTERN AC#PPILL refuse
@@ -890,9 +890,9 @@ END
 
   CHAIN AC#PPEL8 eldath_once
   @4007
-  == KORGANJ IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)~ THEN @4008
-  == MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN @4009
-  == ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @4010
+  == KORGANJ IF ~IsValidForPartyDialogue("Korgan")~ THEN @4008
+  == MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN @4009
+  == ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @4010
   == AC#PPEL8 @4011
   END
   IF ~~ THEN DO ~SetGlobal("MinscViconia_ACPP02","ACPP02",1)~ EXTERN AC#PPEL8 eldath_once_2
@@ -1501,8 +1501,8 @@ EXIT
 
 CHAIN IF ~~ THEN AC#PPMON hello_s_01
 @4207
-== JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID) InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)~ THEN @4208
-== KORGANJ IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID) InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @4209
+== JaheiraJ IF ~IsValidForPartyDialogue("jaheira") IsValidForPartyDialogue("Korgan")~ THEN @4208
+== KORGANJ IF ~IsValidForPartyDialogue("Korgan") IsValidForPartyDialogue("jaheira")~ THEN @4209
 END
 IF~~THEN DO ~SetGlobal("AC#PPSirineQuest_d","GLOBAL",1) GiveItemCreate("AC#PPTEA",Player1,1,1,0) AddJournalEntry(@13061,QUEST)~ EXTERN AC#PPMON hello_s_02
 

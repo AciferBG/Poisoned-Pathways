@@ -61,7 +61,7 @@ IF~~THEN REPLY @3005 EXTERN AC#PPSKD bye
 	IF~Global("TellPrice","LOCALS",1)~THEN REPLY @3020 EXTERN AC#PPSKD pay_gold_01
 	IF~Global("TellPrice","LOCALS",0)~THEN REPLY @3021 DO ~SetGlobal("TellPrice","LOCALS",1)~ EXTERN AC#PPSKD pay_gold_start
 	IF~CheckStatGT(LastTalkedToBy,17,STR)~THEN REPLY @3022 EXTERN AC#PPSKD tell_supplier
-	IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID) Global("AC#PP_MinscMuscles","GLOBAL",0)~ THEN REPLY @3023 EXTERN MinscJ Minsc_show_muscles
+	IF ~IsValidForPartyDialogue("minsc") Global("AC#PP_MinscMuscles","GLOBAL",0)~ THEN REPLY @3023 EXTERN MinscJ Minsc_show_muscles
 	IF~ReputationLT(Player1,6)~THEN REPLY @3024 EXTERN AC#PPSKD threat_rep
 	IF~Dead("maevar")~THEN REPLY @3025 EXTERN AC#PPSKD threat_rep
 	IF~ReputationGT(Player1,16)~THEN REPLY @3026 EXTERN AC#PPSKD threat_rep
@@ -74,13 +74,13 @@ IF~~THEN REPLY @3005 EXTERN AC#PPSKD bye
 		CHAIN AC#PPSKD Minsc_show_muscles_02
 		@3031		
 		== AC#PPSKD @3032
-		== AerieJ  IF ~InParty("Aerie") !StateCheck("Aerie",CD_STATE_NOTVALID)~ THEN @3033
-		==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3034
-		==JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3035
-		==HAERDAJ IF ~InParty("haerdalis") !StateCheck("haerdalis",CD_STATE_NOTVALID)~ THEN @3036
-		//== MazzyJ IF ~InParty("Mazzy") !StateCheck("Mazzy",CD_STATE_NOTVALID)~ THEN @3037
-		== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3038 
-		==KorganJ IF ~InParty("korgan") !StateCheck("korgan",CD_STATE_NOTVALID)~ THEN @3039
+		== AerieJ  IF ~IsValidForPartyDialogue("Aerie")~ THEN @3033
+		==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3034
+		==JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3035
+		==HAERDAJ IF ~IsValidForPartyDialogue("haerdalis")~ THEN @3036
+		//== MazzyJ IF ~IsValidForPartyDialogue("Mazzy")~ THEN @3037
+		== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3038 
+		==KorganJ IF ~IsValidForPartyDialogue("korgan")~ THEN @3039
 		EXIT
 
 	CHAIN IF ~~ THEN AC#PPSKD pay_gold_start
@@ -233,23 +233,23 @@ IF~~THEN EXTERN AC#PPEL2 bye_death
 
 CHAIN IF ~~ THEN AC#PPEL2 bye_death
 @3095
-== AerieJ  IF ~InParty("Aerie") !StateCheck("Aerie",CD_STATE_NOTVALID)~ THEN @3096
-//==RasaadJ IF ~InParty("rasaad") !StateCheck("rasaad",CD_STATE_NOTVALID)~ THEN @3097
-==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3098
-//==JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3099
-==HAERDAJ IF ~InParty("haerdalis") !StateCheck("haerdalis",CD_STATE_NOTVALID)~ THEN @3100
-==HEXXATJ IF ~InParty("hexxat") !StateCheck("hexxat",CD_STATE_NOTVALID)~ THEN @3101
-//==NeeraJ IF ~InParty("neera") !StateCheck("neera",CD_STATE_NOTVALID)~ THEN @3102
-//==ValygarJ IF ~InParty("valygar") !StateCheck("valygar",CD_STATE_NOTVALID)~ THEN @3103
-//== JANJ IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID)~ THEN @3104
-==CerndJ IF ~InParty("cernd") !StateCheck("cernd",CD_STATE_NOTVALID)~ THEN @3105
-== KeldorJ IF ~InParty("Keldorn") !StateCheck("Keldorn",CD_STATE_NOTVALID)~ THEN @3106
-//== AnomenJ  IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @3107
-//==NaliaJ IF ~InParty("nalia") !StateCheck("nalia",CD_STATE_NOTVALID)~ THEN @3108
-==MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN @3109
-== DornJ  IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @3110
-== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3111 
-==KorganJ IF ~InParty("korgan") !StateCheck("korgan",CD_STATE_NOTVALID)~ THEN @3112 
+== AerieJ  IF ~IsValidForPartyDialogue("Aerie")~ THEN @3096
+//==RasaadJ IF ~IsValidForPartyDialogue("rasaad")~ THEN @3097
+==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3098
+//==JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3099
+==HAERDAJ IF ~IsValidForPartyDialogue("haerdalis")~ THEN @3100
+==HEXXATJ IF ~IsValidForPartyDialogue("hexxat")~ THEN @3101
+//==NeeraJ IF ~IsValidForPartyDialogue("neera")~ THEN @3102
+//==ValygarJ IF ~IsValidForPartyDialogue("valygar")~ THEN @3103
+//== JANJ IF ~IsValidForPartyDialogue("Jan")~ THEN @3104
+==CerndJ IF ~IsValidForPartyDialogue("cernd")~ THEN @3105
+== KeldorJ IF ~IsValidForPartyDialogue("Keldorn")~ THEN @3106
+//== AnomenJ  IF ~IsValidForPartyDialogue("Anomen")~ THEN @3107
+//==NaliaJ IF ~IsValidForPartyDialogue("nalia")~ THEN @3108
+==MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN @3109
+== DornJ  IF ~IsValidForPartyDialogue("Dorn")~ THEN @3110
+== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3111 
+==KorganJ IF ~IsValidForPartyDialogue("korgan")~ THEN @3112 
 == AC#PPEL2 @3113
 DO ~SetGlobal("Die_Eldath","ACPP30",1)
 AddJournalEntry(@12004,QUEST)
@@ -343,8 +343,8 @@ IF~~THEN REPLY @3144 EXTERN AC#PPEL1 bye
 
 CHAIN IF ~~ THEN AC#PPEL1 job
 @3149 
-== JaheiraJ IF ~InParty("Jaheira") !StateCheck("Jaheira",CD_STATE_NOTVALID)~ THEN @3150
-== CerndJ  IF ~InParty("Cernd") !StateCheck("Cernd",CD_STATE_NOTVALID)~ THEN @3151
+== JaheiraJ IF ~IsValidForPartyDialogue("Jaheira")~ THEN @3150
+== CerndJ  IF ~IsValidForPartyDialogue("Cernd")~ THEN @3151
 	END
 	IF~~THEN REPLY @3152 EXTERN AC#PPEL1 about_eldath
 	IF~~THEN REPLY @3153 EXTERN AC#PPEL1 about_eldath
@@ -365,16 +365,16 @@ IF~~THEN DO ~AddJournalEntry(@12000,QUEST)~ EXTERN AC#PPEL1 about_poison
 
 CHAIN IF ~~ THEN AC#PPEL1 about_poison
 @3160
-== HaerdaJ  IF ~InParty("haerdalis") !StateCheck("haerdalis",CD_STATE_NOTVALID)~ THEN @3161
-== AerieJ  IF ~InParty("Aerie") !StateCheck("Aerie",CD_STATE_NOTVALID)~ THEN @3162
-== ViconiJ  IF ~InParty("Viconia") !StateCheck("Viconia",CD_STATE_NOTVALID)~ THEN  @3163
-== JaheiraJ IF ~InParty("Jaheira") !StateCheck("Jaheira",CD_STATE_NOTVALID)~ THEN @3164
-== CerndJ  IF ~InParty("Cernd") !StateCheck("Cernd",CD_STATE_NOTVALID)~ THEN @3165
-== MazzyJ IF ~InParty("Mazzy") !StateCheck("Mazzy",CD_STATE_NOTVALID)~ THEN @3166
-== AnomenJ  IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @3167
-== KeldorJ IF ~InParty("Keldorn") !StateCheck("Keldorn",CD_STATE_NOTVALID)~ THEN @3168
-== NaliaJ IF ~InParty("Nalia") !StateCheck("Nalia",CD_STATE_NOTVALID)~ THEN  @3169
-== DornJ  IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @3170
+== HaerdaJ  IF ~IsValidForPartyDialogue("haerdalis")~ THEN @3161
+== AerieJ  IF ~IsValidForPartyDialogue("Aerie")~ THEN @3162
+== ViconiJ  IF ~IsValidForPartyDialogue("Viconia")~ THEN  @3163
+== JaheiraJ IF ~IsValidForPartyDialogue("Jaheira")~ THEN @3164
+== CerndJ  IF ~IsValidForPartyDialogue("Cernd")~ THEN @3165
+== MazzyJ IF ~IsValidForPartyDialogue("Mazzy")~ THEN @3166
+== AnomenJ  IF ~IsValidForPartyDialogue("Anomen")~ THEN @3167
+== KeldorJ IF ~IsValidForPartyDialogue("Keldorn")~ THEN @3168
+== NaliaJ IF ~IsValidForPartyDialogue("Nalia")~ THEN  @3169
+== DornJ  IF ~IsValidForPartyDialogue("Dorn")~ THEN @3170
 == AC#PPEL1 @3171
 END
 IF~~THEN REPLY @3172 EXTERN AC#PPEL1 about_poison_02
@@ -386,7 +386,7 @@ IF~~THEN REPLY @3176 EXTERN AC#PPEL1 about_poison_02
 CHAIN IF ~~ THEN AC#PPEL1 about_poison_02
 @3177
 == AC#PPEL1 @3178
-== JANJ IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID)~ THEN @3179
+== JANJ IF ~IsValidForPartyDialogue("Jan")~ THEN @3179
 END
 IF~~THEN REPLY @3180 EXTERN AC#PPEL1 about_person
 IF~~THEN REPLY @3181 EXTERN AC#PPEL1 about_person
@@ -401,9 +401,9 @@ IF~~THEN EXTERN AC#PPEL1 first_task
 
 CHAIN IF ~~ THEN AC#PPEL1 first_task
 @3186
-== ViconiJ  IF ~InParty("Viconia") !StateCheck("Viconia",CD_STATE_NOTVALID)~ THEN  @3187
-== KORGANJ  IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)~ THEN  @3188
-== JaheiraJ IF ~InParty("Jaheira") !StateCheck("Jaheira",CD_STATE_NOTVALID)~ THEN @3189
+== ViconiJ  IF ~IsValidForPartyDialogue("Viconia")~ THEN  @3187
+== KORGANJ  IF ~IsValidForPartyDialogue("Korgan")~ THEN  @3188
+== JaheiraJ IF ~IsValidForPartyDialogue("Jaheira")~ THEN @3189
 == AC#PPEL1 @3190
 END
 IF~~THEN REPLY @3191 EXTERN AC#PPEL1 job_payment

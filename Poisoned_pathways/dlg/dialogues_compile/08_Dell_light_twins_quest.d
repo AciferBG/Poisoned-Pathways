@@ -278,7 +278,7 @@ CHAIN AC#PPFAE Riddle_03_vampire
 == AC#PPFAE @4949
 == AC#PPFAE @4950
 == AC#PPFAE @4951
-==HEXXATJ IF ~InParty("hexxat") !StateCheck("hexxat",CD_STATE_NOTVALID)~ THEN @4952 
+==HEXXATJ IF ~IsValidForPartyDialogue("hexxat")~ THEN @4952 
 END
 IF ~~ THEN REPLY @4911 EXTERN AC#PPFAE Riddle_03
 IF ~~ THEN REPLY @4930 EXTERN AC#PPFAE Riddle_bye

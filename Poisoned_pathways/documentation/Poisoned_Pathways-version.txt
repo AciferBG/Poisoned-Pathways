@@ -1,3 +1,6 @@
+V 1.9
+- Fixed: NPC interjections now use IsValidForPartyDialogue, so dialogues no longer break off and skip quest Progress when a party member is in a different area.
+
 V 1.8
 - added French translation by Deratiseur - thank you very much!
 

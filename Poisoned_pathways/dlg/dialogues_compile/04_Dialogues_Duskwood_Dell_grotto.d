@@ -77,7 +77,7 @@ IF ~~ THEN EXTERN AC#PPDR1 trade_weapons_04
 
 CHAIN IF ~~ THEN AC#PPDR1 trade_weapons_04
 @4419
-== KORGANJ IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)~ THEN @4420 
+== KORGANJ IF ~IsValidForPartyDialogue("Korgan")~ THEN @4420 
 END
 IF ~~ THEN REPLY @4421 EXTERN AC#PPDR1 trade_weapons_05
 IF ~~ THEN REPLY @4422 EXTERN AC#PPDR1 trade_weapons_what_do_i_get
@@ -85,14 +85,14 @@ IF ~~ THEN REPLY @4415 EXTERN AC#PPDR1 bye_trade_weapons
 
 CHAIN IF ~~ THEN AC#PPDR1 trade_weapons_05
 @4423
-== AerieJ IF ~InParty("aerie") !StateCheck("aerie",CD_STATE_NOTVALID)~ THEN @4424
-== KeldorJ IF ~InParty("keldorn") !StateCheck("keldorn",CD_STATE_NOTVALID)~ THEN @4425
-== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @4426
-== DORNJ IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @4427
-== NEERAJ IF ~InParty("NEERA") !StateCheck("NEERA",CD_STATE_NOTVALID)~ THEN @4428
-== HAERDAJ IF ~InParty("HaerDalis") !StateCheck("HaerDalis",CD_STATE_NOTVALID)~ THEN @4429
-== JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @4430
-== CERNDJ IF ~InParty("Cernd") !StateCheck("Cernd",CD_STATE_NOTVALID)~ THEN @4431
+== AerieJ IF ~IsValidForPartyDialogue("aerie")~ THEN @4424
+== KeldorJ IF ~IsValidForPartyDialogue("keldorn")~ THEN @4425
+== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @4426
+== DORNJ IF ~IsValidForPartyDialogue("Dorn")~ THEN @4427
+== NEERAJ IF ~IsValidForPartyDialogue("NEERA")~ THEN @4428
+== HAERDAJ IF ~IsValidForPartyDialogue("HaerDalis")~ THEN @4429
+== JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @4430
+== CERNDJ IF ~IsValidForPartyDialogue("Cernd")~ THEN @4431
 END
 IF ~~ THEN REPLY @4422 EXTERN AC#PPDR1 trade_weapons_what_do_i_get
 IF ~~ THEN REPLY @4432 EXTERN AC#PPDR1 trade_weapons_what_do_i_get
@@ -203,10 +203,10 @@ GiveItemCreate("AC#PPMYT",Player1,1,0,0)~ EXIT
 	CHAIN IF ~~ THEN AC#PPDR1 what_place
 	@4455
 	=@4456
-	== AnomenJ IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @4457
-	== MazzyJ IF ~InParty("Mazzy") !StateCheck("Mazzy",CD_STATE_NOTVALID)~ THEN @4458
-	== DORNJ IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @4459
-	== KeldorJ IF ~InParty("keldorn") !StateCheck("keldorn",CD_STATE_NOTVALID)~ THEN @4460
+	== AnomenJ IF ~IsValidForPartyDialogue("Anomen")~ THEN @4457
+	== MazzyJ IF ~IsValidForPartyDialogue("Mazzy")~ THEN @4458
+	== DORNJ IF ~IsValidForPartyDialogue("Dorn")~ THEN @4459
+	== KeldorJ IF ~IsValidForPartyDialogue("keldorn")~ THEN @4460
 	END
 	IF~~THEN DO ~SetGlobal("NPC_ThrowWeapon","ACPP06",1)~ EXTERN AC#PPDR1 throw_weapon_too
 	

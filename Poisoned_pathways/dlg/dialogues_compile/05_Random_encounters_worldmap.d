@@ -16,7 +16,7 @@ EXTERN AC#PPTME 003
 
 CHAIN AC#PPTME 003
 @4705
-== MazzyJ IF ~InParty("Mazzy") !StateCheck("Mazzy",CD_STATE_NOTVALID)~ THEN @4706
+== MazzyJ IF ~IsValidForPartyDialogue("Mazzy")~ THEN @4706
 ==AC#PPTME @4707
 END
 IF~~THEN REPLY @4708 EXTERN AC#PPTME how_the_hell

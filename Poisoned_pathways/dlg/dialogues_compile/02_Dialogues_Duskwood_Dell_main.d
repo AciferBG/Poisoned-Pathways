@@ -145,7 +145,7 @@ IF~~THEN REPLY @3449 EXTERN AC#PPEL4 about_keltormir
 
 CHAIN IF ~~ THEN AC#PPEL4 about_keltormir
 @3450
-== IMOEN2J IF ~InParty("Imoen2") !StateCheck("Imoen2",CD_STATE_NOTVALID)~ THEN @3451
+== IMOEN2J IF ~IsValidForPartyDialogue("Imoen2")~ THEN @3451
 END
 IF~Race(Player1,ELF)~THEN REPLY @3452 EXTERN AC#PPEL4 about_keltormir_02
 IF~CheckStatGT(Player1,49,LORE)~THEN REPLY @3453 EXTERN AC#PPEL4 about_keltormir_02
@@ -270,10 +270,10 @@ EXIT
 
 CHAIN IF ~~ THEN AC#PPEL4 poison_myth_unnhoyr_03
 @3505
-== NEERAJ IF ~InParty("Neera") !StateCheck("Neera",CD_STATE_NOTVALID)~ THEN @3506
-== VALYGARJ IF ~InParty("Valygar") !StateCheck("Valygar",CD_STATE_NOTVALID)~ THEN @3507
-== HAERDAJ IF ~InParty("HaerDalis") !StateCheck("HaerDalis",CD_STATE_NOTVALID)~ THEN @3508
-== HEXXATJ IF ~InParty("Hexxat") !StateCheck("Hexxat",CD_STATE_NOTVALID)~ THEN @3509
+== NEERAJ IF ~IsValidForPartyDialogue("Neera")~ THEN @3506
+== VALYGARJ IF ~IsValidForPartyDialogue("Valygar")~ THEN @3507
+== HAERDAJ IF ~IsValidForPartyDialogue("HaerDalis")~ THEN @3508
+== HEXXATJ IF ~IsValidForPartyDialogue("Hexxat")~ THEN @3509
 == AC#PPEL4 @3510
 END
 IF ~~ THEN REPLY @3511 EXTERN AC#PPEL4 dead_magic_areab
@@ -359,12 +359,12 @@ IF ~~ THEN REPLY @3542 GOTO allowed_to_fight_01
 
 CHAIN IF ~~ THEN AC#PPEL4 travel_ruin
 @3554
-==ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3555
-== MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN @3556
-== CERNDJ IF ~InParty("Cernd") !StateCheck("Cernd",CD_STATE_NOTVALID)~ THEN @3557
-== KeldorJ IF ~InParty("keldorn") !StateCheck("keldorn",CD_STATE_NOTVALID)~ THEN @3558
-== JaheiraJ IF ~InParty("jaheira") !StateCheck("jaheira",CD_STATE_NOTVALID)~ THEN @3559
-== AerieJ IF ~InParty("aerie") !StateCheck("aerie",CD_STATE_NOTVALID)~ THEN @3560
+==ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3555
+== MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN @3556
+== CERNDJ IF ~IsValidForPartyDialogue("Cernd")~ THEN @3557
+== KeldorJ IF ~IsValidForPartyDialogue("keldorn")~ THEN @3558
+== JaheiraJ IF ~IsValidForPartyDialogue("jaheira")~ THEN @3559
+== AerieJ IF ~IsValidForPartyDialogue("aerie")~ THEN @3560
 ==AC#PPEL4 @3561 
 =
 @3562
@@ -494,11 +494,11 @@ CHAIN AC#PPEL4 cnt.01.03
 == AC#PPEL4 @3601
 == AC#PPEL4 @3602
 == AC#PPEL4 @3603 
-== KORGANJ IF ~InParty("Korgan") !StateCheck("Korgan",CD_STATE_NOTVALID)~ THEN @3604
-== HEXXATJ IF ~InParty("hexxat") !StateCheck("hexxat",CD_STATE_NOTVALID)~ THEN @3605
-== ViconiJ IF ~InParty("viconia") !StateCheck("viconia",CD_STATE_NOTVALID)~ THEN @3606
-== DORNJ IF ~InParty("Dorn") !StateCheck("Dorn",CD_STATE_NOTVALID)~ THEN @3607
-== BEDWIN IF ~InParty("EDWIN") !StateCheck("EDWIN",CD_STATE_NOTVALID)~ THEN @3608
+== KORGANJ IF ~IsValidForPartyDialogue("Korgan")~ THEN @3604
+== HEXXATJ IF ~IsValidForPartyDialogue("hexxat")~ THEN @3605
+== ViconiJ IF ~IsValidForPartyDialogue("viconia")~ THEN @3606
+== DORNJ IF ~IsValidForPartyDialogue("Dorn")~ THEN @3607
+== BEDWIN IF ~IsValidForPartyDialogue("EDWIN")~ THEN @3608
 == AC#PPEL4 @3609
 DO ~StartCutSceneMode() ForceSpell(Myself,DO_NOTHING) SmallWait(2) CreateVisualEffectObject("AC#PPRAI",Player1) CreateVisualEffectObject("AC#PPRAI",Player2) CreateVisualEffectObject("AC#PPRAI",Player3) CreateVisualEffectObject("AC#PPRAI",Player4) CreateVisualEffectObject("AC#PPRAI",Player5) CreateVisualEffectObject("AC#PPRAI",Player6) Wait(2) SetGlobal("AC#PP_MythUnnohyr","GLOBAL",4) SmallWait(1) EndCutSceneMode()
 AddJournalEntry(@12100,QUEST)
@@ -606,11 +606,11 @@ IF~~THEN EXTERN AC#PPEL4 have_blessings_have_flower_have_water_02
 
 CHAIN AC#PPEL4 have_blessings_have_flower_have_water_02
 @3638 
-== AnomenJ IF ~InParty("Anomen") !StateCheck("Anomen",CD_STATE_NOTVALID)~ THEN @3639
-== NEERAJ IF ~InParty("NEERA") !StateCheck("NEERA",CD_STATE_NOTVALID)~ THEN @3640
-== IMOEN2J IF ~InParty("Imoen2") !StateCheck("Imoen2",CD_STATE_NOTVALID)~ THEN @3641
-== MinscJ IF ~InParty("minsc") !StateCheck("minsc",CD_STATE_NOTVALID)~ THEN @3642
-== JANJ IF ~InParty("Jan") !StateCheck("Jan",CD_STATE_NOTVALID)~ THEN @3643
+== AnomenJ IF ~IsValidForPartyDialogue("Anomen")~ THEN @3639
+== NEERAJ IF ~IsValidForPartyDialogue("NEERA")~ THEN @3640
+== IMOEN2J IF ~IsValidForPartyDialogue("Imoen2")~ THEN @3641
+== MinscJ IF ~IsValidForPartyDialogue("minsc")~ THEN @3642
+== JANJ IF ~IsValidForPartyDialogue("Jan")~ THEN @3643
 == AC#PPEL4 @3644
 DO ~SetGlobal("AC#PP_MythUnnohyr","GLOBAL",6) 
 AddJournalEntry(@12108,QUEST)~ EXIT
